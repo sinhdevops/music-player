@@ -1,0 +1,6 @@
+{
+  "name": "EchoStream",
+  "description": "A modern, responsive music streaming application inspired by Spotify, featuring real-time playback, playlist management, and favorites.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
