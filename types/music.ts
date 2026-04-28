@@ -23,3 +23,11 @@ export interface PlayerState {
   playPrev: () => void;
   togglePlay: () => void;
 }
+
+export interface Playlist {
+  id: string;
+  name: string;
+  description?: string;
+  songs: Song[];
+  createdAt: string;
+}

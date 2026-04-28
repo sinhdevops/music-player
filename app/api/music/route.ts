@@ -6,6 +6,10 @@ import {
   getStreamingById,
 } from '@/lib/server/music';
 
+export const runtime = 'nodejs';
+export const preferredRegion = ['sin1', 'hkg1'];
+export const dynamic = 'force-dynamic';
+
 function getErrorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
   if (typeof error === 'string') return error;
@@ -73,4 +77,3 @@ export async function GET(request: Request) {
     );
   }
 }
-

@@ -23,6 +23,12 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     if (!song.audioUrl || song.audioUrl.includes('api.zingmp3.vn')) {
       try {
         const response = await fetch(`/api/music?id=${song.id}`);
+        if (!response.ok) {
+          console.error('Stream request failed:', response.status, response.statusText);
+          set({ isPlaying: false });
+          return;
+        }
+
         const result = await response.json();
         const stream = result?.data;
         const audioUrl =
@@ -38,9 +44,13 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
               audioUrl
             }
           });
+        } else {
+          console.error('No playable stream found for song:', song.id);
+          set({ isPlaying: false });
         }
       } catch (error) {
         console.error('Failed to fetch real audio URL:', error);
+        set({ isPlaying: false });
       }
     }
   },

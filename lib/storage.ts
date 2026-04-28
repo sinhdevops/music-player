@@ -1,4 +1,4 @@
-import { Song } from '@/types/music';
+import { Playlist, Song } from '@/types/music';
 
 const KEYS = {
   LIKED_SONGS: 'echostream_liked_songs',
@@ -47,5 +47,25 @@ export const storage = {
     const filtered = recent.filter((s) => s.id !== song.id);
     const newRecent = [song, ...filtered].slice(0, 50); // Keep last 50
     localStorage.setItem(KEYS.RECENT_PLAYS, JSON.stringify(newRecent));
+  },
+
+  getPlaylists: (): Playlist[] => {
+    if (typeof window === 'undefined') return [];
+    const saved = localStorage.getItem(KEYS.PLAYLISTS);
+    return saved ? JSON.parse(saved) : [];
+  },
+
+  createPlaylist: (payload: { name: string; description?: string; songs: Song[] }): Playlist => {
+    const playlists = storage.getPlaylists();
+    const playlist: Playlist = {
+      id: `${Date.now()}`,
+      name: payload.name,
+      description: payload.description || '',
+      songs: payload.songs,
+      createdAt: new Date().toISOString(),
+    };
+    const updated = [playlist, ...playlists];
+    localStorage.setItem(KEYS.PLAYLISTS, JSON.stringify(updated));
+    return playlist;
   },
 };
